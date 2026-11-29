@@ -39,6 +39,10 @@ resource "snowflake_warehouse" "platform" {
 
   initially_suspended = true
 
+  statement_timeout_in_seconds = 900
+
+  statement_queued_timeout_in_seconds = 60
+
   comment = "Compute warehouse for the Terraform Azure Data Platform project"
 }
 
@@ -242,3 +246,4 @@ resource "snowflake_stage_external_azure" "azure_ingestion" {
 
   comment = "Azure external stage for dev ingestion"
 }
+
