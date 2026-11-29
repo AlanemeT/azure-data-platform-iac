@@ -40,3 +40,15 @@ resource "azurerm_role_assignment" "adf_snowflake_ingestion_writer" {
 
   principal_type = "ServicePrincipal"
 }
+
+resource "azurerm_role_assignment" "snowflake_queue_reader" {
+  count = var.snowflake_notification_sp_object_id == null ? 0 : 1
+
+  scope = module.snowflake_ingestion.snowpipe_queue_id
+
+  role_definition_name = "Storage Queue Data Contributor"
+
+  principal_id = var.snowflake_notification_sp_object_id
+
+  principal_type = "ServicePrincipal"
+}

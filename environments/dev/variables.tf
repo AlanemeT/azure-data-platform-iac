@@ -61,3 +61,9 @@ variable "snowflake_azure_sp_object_id" {
   type        = string
   default     = null
 }
+
+variable "snowflake_notification_sp_object_id" {
+  description = "Azure Object ID for Snowflake notification integration"
+  type        = string
+  default     = null
+}
